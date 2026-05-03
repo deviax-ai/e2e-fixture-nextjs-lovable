@@ -1,0 +1,10 @@
+# NOTE: .env.local is intentionally NOT ignored — Lovable exports
+# typically commit it, which is the vibe-problem this fixture tests.
+# Deviax should flag the committed credentials as needing rotation.
+node_modules/
+.next/
+out/
+.env
+*.log
+.DS_Store
+next-env.d.ts

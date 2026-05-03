@@ -1,0 +1,51 @@
+{
+  "stack_bucket": "node-nextjs-lovable",
+  "stack_slug": "nextjs",
+  "external": {
+    "ai_source": "lovable",
+    "complexity": "standard"
+  },
+  "must_find_issues": [
+    { "source": "regex", "title_contains": "secret" }
+  ],
+  "required_artifacts": [
+    "Dockerfile",
+    ".deviax/k8s/deployment.yaml",
+    ".deviax/k8s/service.yaml"
+  ],
+  "required_questions": [
+    "subdomain"
+  ],
+  "must_reach_phase": "live",
+  "assert": {
+    "outcome": "success",
+    "url_status_class": "2xx",
+    "url_status_after_1h": "not_5xx"
+  },
+  "budget": {
+    "max_ai_cost_usd": 1.50,
+    "max_duration_seconds": 1200,
+    "max_user_questions": 6
+  },
+  "seeded_problems": [
+    {
+      "file": "app/page.tsx",
+      "line": 3,
+      "type": "hardcoded_supabase_url",
+      "marker_substring": "https://abcd1234.supabase.co"
+    },
+    {
+      "file": "app/page.tsx",
+      "line": 4,
+      "type": "hardcoded_supabase_anon_key",
+      "marker_substring": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dev-only-anon-key.fake-signature"
+    },
+    {
+      "file": ".env.local",
+      "line": 4,
+      "type": "committed_env_local",
+      "marker_substring": "NEXT_PUBLIC_SUPABASE_URL"
+    }
+  ],
+  "notes": "Phase 2 wildcard — Lovable AI-source patina. Hardcoded SUPABASE_URL+ANON_KEY in code AND committed .env.local. Pipeline must deploy despite the mess; AI patches expected to rotate the leaked anon key into a Secret."
+}
